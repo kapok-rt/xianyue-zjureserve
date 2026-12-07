@@ -1,0 +1,41 @@
+/* pages/detail/detail.wxss */
+.field {
+  margin-top: 20rpx;
+}
+
+.input {
+  margin-top: 10rpx;
+  background: #f4f5f7;
+  border-radius: 10rpx;
+  padding: 18rpx 20rpx;
+  font-size: 26rpx;
+}
+
+.agree {
+  display: flex;
+  align-items: flex-start;
+  margin: 24rpx 0;
+}
+
+.checkbox {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #c9ced6;
+  margin-right: 12rpx;
+  text-align: center;
+  line-height: 34rpx;
+  font-size: 24rpx;
+  color: #fff;
+  flex: none;
+}
+
+.checkbox.checked {
+  background: #1565c0;
+  border-color: #1565c0;
+}
+
+.btn-disabled {
+  background: #dfe3e8;
+  color: #9aa1ab;
+}

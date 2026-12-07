@@ -1,0 +1,29 @@
+<!--pages/result/result.wxml-->
+<view class="page">
+  <view class="bar bar-info">
+    {{typeLabel}} · {{dateLabel}} · {{bandLabel}}
+    <view class="small" style="margin-top: 6rpx">{{summaryText}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card empty">正在查询三个渠道…</view>
+
+  <block wx:for="{{cards}}" wx:key="slotId">
+    <view class="card" data-index="{{index}}" bindtap="onCard">
+      <view class="row">
+        <view class="title" style="font-size: 30rpx">
+          <text class="dot" style="background: {{item.stateColor}}"></text>{{item.building}} {{item.room}}
+        </view>
+        <view class="small" style="color: {{item.stateColor}}">{{item.stateText}}</view>
+      </view>
+      <view class="sub">{{item.timeText}} · {{item.metaLine}}</view>
+      <view class="sub">{{item.stateHint}}</view>
+      <view class="hr"></view>
+      <view class="row">
+        <view class="btn" data-index="{{index}}" catchtap="onSecondary">看规则</view>
+        <view class="btn btn-primary" data-index="{{index}}" catchtap="onPrimary">{{item.primaryLabel}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{!loading && cards.length === 0}}" class="card empty">这个时间约满了，换个时段或打开「只看现在能约」再看看</view>
+</view>

@@ -1,0 +1,114 @@
+<!--pages/detail/detail.wxml-->
+<view class="page" wx:if="{{slot}}">
+  <view class="card">
+    <view class="row">
+      <view class="title">{{slot.building}} {{slot.room}}</view>
+      <view class="small" style="color: {{slot.labelColor}}">{{slot.labelText}}</view>
+    </view>
+    <view class="sub">{{rule.label}} · {{slot.capacity}} 人 · 步行 {{slot.walkMin}} 分钟</view>
+    <view class="sub">{{slot.when.date}} {{slot.when.start}}-{{slot.when.end}} {{slot.bandText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="small muted">同一天的其他时段</view>
+    <view class="chips" style="margin-top: 12rpx">
+      <view wx:for="{{siblings}}" wx:key="bandKey" class="chip {{item.active ? 'chip-on' : ''}}" data-band="{{item.bandKey}}" bindtap="onSwitchBand">
+        {{item.label}} · {{item.stateText}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <view>规则</view>
+      <view class="small muted">按《预约》渠道清单核对</view>
+    </view>
+    <view class="kv" wx:if="{{!isReadonly}}">
+      <text class="kv-label">开放窗口</text>
+      <text>提前 {{rule.openDaysAhead}} 天，{{rule.releaseTime === '待核验' ? '释放时刻待核验' : rule.releaseTime + ' 释放'}}</text>
+    </view>
+    <view class="kv" wx:if="{{rule.requiresAudit}}">
+      <text class="kv-label">审批</text>
+      <text>{{auditText}}</text>
+    </view>
+    <view class="kv" wx:if="{{rule.requiresCheckIn}}">
+      <text class="kv-label">履约</text>
+      <text>到点签到，暂离保留 30 分钟</text>
+    </view>
+    <view class="kv" wx:if="{{minMembers > 0}}">
+      <text class="kv-label">人数</text>
+      <text>{{minMembers}} 人以上，成员需确认</text>
+    </view>
+    <view class="kv" wx:if="{{deposit > 0}}">
+      <text class="kv-label">押金</text>
+      <text>{{deposit}} 元，离场核验后退回</text>
+    </view>
+    <view class="kv">
+      <text class="kv-label">取消</text>
+      <text>{{rule.cancelRule}}</text>
+    </view>
+    <view class="kv" wx:if="{{rule.penalty}}">
+      <text class="kv-label">违约</text>
+      <text>{{rule.penalty}}</text>
+    </view>
+    <view class="sub">{{rule.note}}</view>
+  </view>
+
+  <view wx:if="{{isReadonly}}" class="card">
+    <view class="bar bar-info" style="margin-bottom: 0">无需预约，先到先坐。这里只展示占用表，不产生订单。</view>
+  </view>
+
+  <view wx:if="{{!isReadonly}}">
+    <view wx:if="{{notice}}" class="bar bar-{{notice.type}}">{{notice.text}}</view>
+
+    <view class="card" wx:if="{{showAuth}}">
+      <view class="small">授权已失效，重新绑定后表单内容保留，可原地重提。</view>
+      <view class="btn btn-primary" style="margin-top: 16rpx" bindtap="onReAuth">重新授权</view>
+    </view>
+
+    <view class="card" wx:if="{{minMembers > 0}}">
+      <view class="row">
+        <view>成员确认</view>
+        <view class="btn" bindtap="onPromote">发起邀请</view>
+      </view>
+      <view class="sub">需 {{minMembers}} 人以上，成员全部确认后订单才生效</view>
+    </view>
+
+    <view class="card">
+      <view class="title" style="font-size: 30rpx">确认预约</view>
+      <view class="kv">
+        <text class="kv-label">预约人</text>
+        <text>张某（本人，不可修改）</text>
+      </view>
+      <view class="kv">
+        <text class="kv-label">通道</text>
+        <text>{{slot.capability}} · 站内完成</text>
+      </view>
+      <view class="kv" wx:if="{{rule.requiresAudit}}">
+        <text class="kv-label">提交后</text>
+        <text>等 {{auditText}} 审批</text>
+      </view>
+      <view class="kv" wx:if="{{needCheckIn}}">
+        <text class="kv-label">提交后</text>
+        <text>到点签到，逾期释放</text>
+      </view>
+      <view class="field" wx:if="{{type === 'classroom_borrow'}}">
+        <view class="small muted">用途</view>
+        <input class="input" placeholder="例如 社团例会" value="{{purpose}}" bindinput="onPurpose" />
+      </view>
+      <view class="agree" bindtap="onAgree">
+        <view class="checkbox {{agree ? 'checked' : ''}}">{{agree ? '✓' : ''}}</view>
+        <view class="small">我已阅读{{rule.label}}规则，含撤销与违约条款</view>
+      </view>
+      <view class="btn btn-primary btn-block {{submitting ? 'btn-disabled' : ''}}" bindtap="onSubmit">
+        {{submitting ? '提交中…' : submitLabel}}
+      </view>
+      <view class="small muted" wx:if="{{holdLeft > 0}}" style="text-align: center; margin-top: 12rpx">锁位剩余 {{holdLeft}} 秒</view>
+    </view>
+  </view>
+
+  <view class="row small muted" style="margin-top: 16rpx">
+    <view>{{freshness}}</view>
+    <view style="color: #1565c0" bindtap="onBreakBinding">解绑授权</view>
+  </view>
+</view>
