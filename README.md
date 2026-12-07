@@ -1,2 +1,15 @@
-# xianyue-zjureserve
-A wechat mini application for zju's classroom,library seat and bizhijuj reseveration.
+# 先约
+
+微信小程序开发课程项目，用于演示教室、图书馆和毕至居资源查询与预约流程。
+
+## 当前可演示功能
+
+- 按资源类型、校区、日期和时段查询，查看资源状态与详情。
+- 模拟锁位、提交申请、查看订单与取消预约。
+- 模拟审批通过或撤销，以及图书馆签到、签退。
+
+当前功能使用本地模拟数据，订单保存在本地，不会提交真实预约。
+
+## 运行
+
+在微信开发者工具中导入项目根目录 `xianyue-zjureserve`，编译后即可在模拟器中查看。

@@ -1,0 +1,5 @@
+/* pages/order/order.wxss */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+}

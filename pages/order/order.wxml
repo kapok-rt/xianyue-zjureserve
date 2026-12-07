@@ -1,0 +1,74 @@
+<!--pages/order/order.wxml-->
+<view class="page" wx:if="{{!isDetail}}">
+  <view wx:if="{{list.length === 0}}" class="card empty">还没有预约记录，回首页选一个时段试试</view>
+  <view wx:for="{{list}}" wx:key="orderId" class="card" data-id="{{item.orderId}}" bindtap="goOrder">
+    <view class="row">
+      <view class="title" style="font-size: 30rpx">{{item.title}}</view>
+      <view class="small" style="color: {{item.statusColor}}">{{item.statusText}}</view>
+    </view>
+    <view class="sub">{{item.sub}}</view>
+  </view>
+</view>
+
+<view class="page" wx:if="{{isDetail && order}}">
+  <view class="bar bar-{{bannerType}}">{{bannerText}}</view>
+
+  <view class="card">
+    <view class="row">
+      <view class="title">{{order.building}} {{order.room}}</view>
+      <view class="small" style="color: {{order.statusColor}}">{{order.statusText}}</view>
+    </view>
+    <view class="sub">{{order.typeLabel}} · {{order.timeText}}</view>
+    <view class="hr"></view>
+    <view class="kv">
+      <text class="kv-label">通道</text>
+      <text>{{order.capability}} · 站内完成</text>
+    </view>
+    <view class="kv">
+      <text class="kv-label">履约</text>
+      <text>{{order.checkInText}}</text>
+    </view>
+    <view class="kv" wx:if="{{order.audit}}">
+      <text class="kv-label">审核</text>
+      <text>{{order.audit.auditor}}</text>
+    </view>
+    <view class="kv" wx:if="{{order.depositText}}">
+      <text class="kv-label">押金</text>
+      <text>{{order.depositText}}</text>
+    </view>
+    <view class="kv" wx:if="{{order.form.purpose}}">
+      <text class="kv-label">用途</text>
+      <text>{{order.form.purpose}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="small muted">回执</view>
+    <view class="kv">
+      <text class="kv-label">订单号</text>
+      <text>{{order.orderId}}</text>
+    </view>
+    <view class="kv">
+      <text class="kv-label">平台状态</text>
+      <text>{{order.rawStatus}}</text>
+    </view>
+    <view class="kv">
+      <text class="kv-label">提交时间</text>
+      <text>{{order.createdText}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="small muted">状态轨迹</view>
+    <view wx:for="{{order.timeline}}" wx:key="idx" class="kv">
+      <text class="kv-label">{{item.at}}</text>
+      <text>{{item.text}}</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <view wx:for="{{actions}}" wx:key="key" class="btn {{item.primary ? 'btn-primary' : 'btn-ghost'}}" style="margin: 16rpx 16rpx 0 0" data-key="{{item.key}}" bindtap="onAction">{{item.label}}</view>
+  </view>
+
+  <view class="small muted" style="text-align: center; margin-top: 28rpx" bindtap="goHome">返回首页</view>
+</view>

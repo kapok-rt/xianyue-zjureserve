@@ -1,0 +1,50 @@
+<!--pages/index/index.wxml-->
+<view class="page">
+  <view class="row" style="margin: 10rpx 0 24rpx">
+    <view>
+      <view class="title">先约</view>
+      <view class="sub">教室 · 图书馆 · 毕至居，在站内把预约做完</view>
+    </view>
+    <view class="chip" bindtap="onPickCampus">{{campusLabel}} ▾</view>
+  </view>
+
+  <view class="tabs">
+    <view wx:for="{{mainTypes}}" wx:key="key" class="tab {{mainType === item.key ? 'tab-on' : ''}}" data-key="{{item.key}}" bindtap="onPickMain">{{item.label}}</view>
+  </view>
+
+  <view class="card">
+    <view class="small muted">用途</view>
+    <view class="chips" style="margin-top: 12rpx">
+      <view wx:for="{{subOptions}}" wx:key="key" class="chip {{subIndex === index ? 'chip-on' : ''}}" data-index="{{index}}" bindtap="onPickSub">{{item.label}}</view>
+    </view>
+    <view class="sub">{{currentSub.desc}}</view>
+  </view>
+
+  <view class="card">
+    <view class="small muted">日期</view>
+    <scroll-view scroll-x class="chips" style="margin-top: 12rpx">
+      <view wx:for="{{dates}}" wx:key="date" class="chip {{dateIndex === index ? 'chip-on' : ''}}" data-index="{{index}}" bindtap="onPickDate">{{item.label}}</view>
+    </scroll-view>
+    <view class="small muted" style="margin-top: 20rpx">时段</view>
+    <view class="chips" style="margin-top: 12rpx">
+      <view wx:for="{{bands}}" wx:key="key" class="chip {{bandIndex === index ? 'chip-on' : ''}}" data-index="{{index}}" bindtap="onPickBand">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="card row">
+    <view>
+      <view>只看现在就能约的</view>
+      <view class="sub">隐藏已满、未开放与他人锁位</view>
+    </view>
+    <switch checked="{{onlyAvailable}}" bindchange="onToggleOnly" color="#1565c0" />
+  </view>
+
+  <view class="btn btn-primary btn-block" bindtap="onSearch">看看哪里能约</view>
+
+  <view class="card row" style="margin-top: 20rpx" bindtap="goOrders">
+    <view>我的预约</view>
+    <view class="muted small">{{orderCount}} 笔 · 查看订单 →</view>
+  </view>
+
+  <view class="small muted" style="text-align: center; margin-top: 16rpx">数据为本地 mock，接入层见 utils/gateway.js</view>
+</view>
