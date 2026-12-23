@@ -1,0 +1,26 @@
+.query { padding: 26rpx 26rpx 60rpx; }
+.note, .message, .explain, .detail { line-height: 1.55; font-size: 27rpx; color: #526275; }
+.note { margin-bottom: 20rpx; }
+.message { padding: 42rpx 20rpx; text-align: center; }
+.message .action { margin: 24rpx auto 0; }
+.controls, .line, .headline, .item, .select-content { display: flex; align-items: center; gap: 16rpx; }
+.controls { margin-bottom: 18rpx; flex-wrap: wrap; }
+.time-controls { margin: 18rpx 0 28rpx; }
+.query .action, .query .link { margin: 0; width: auto; padding: 20rpx 24rpx; line-height: 1.4; font-weight: 500; font-size: 28rpx; border-radius: 10rpx; }
+.query .action { background: #e1edfd; color: #134f96; }
+.query .link { background: transparent; color: #275891; margin-top: 18rpx; }
+button::after { border: 0; }
+.select { flex: 1; min-width: 260rpx; }
+.select-content, .search, .list { background: white; border-radius: 10rpx; overflow: hidden; }
+.select-content { padding: 22rpx 20rpx; justify-content: space-between; }
+.search { padding: 20rpx 22rpx; height: 46rpx; }
+.headline { justify-content: space-between; padding: 16rpx 2rpx 20rpx; color: #526275; font-size: 26rpx; }
+.item { padding: 26rpx 24rpx; }
+.item + .item { border-top: 1rpx solid #e9edf1; }
+.content { flex: 1; min-width: 0; }
+.name { flex: 1; color: #1f2b3b; font-size: 31rpx; font-weight: 500; line-height: 1.5; }
+.status { font-size: 25rpx; color: #275891; }
+.explain, .detail { margin-top: 8rpx; white-space: pre-line; }
+.arrow { height: 32rpx; width: 32rpx; flex: none; }
+.down { transform: rotate(90deg); }
+.pressed { background: #e9f2fe; }

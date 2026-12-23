@@ -2,7 +2,9 @@
   "compileType": "miniprogram",
   "libVersion": "trial",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      { "type": "folder", "value": "tools" }
+    ],
     "include": []
   },
   "setting": {
@@ -14,7 +16,9 @@
     "showShadowRootInWxmlPanel": true,
     "packNpmRelationList": [],
     "babelSetting": {
-      "ignore": [],
+      "ignore": [
+        "vendor/library.js"
+      ],
       "disablePlugins": [],
       "outputPath": ""
     },

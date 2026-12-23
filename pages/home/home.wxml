@@ -1,0 +1,12 @@
+<view class="screen">
+  <view class="heading">校园查询</view>
+  <view class="entries">
+    <navigator wx:for="{{services}}" wx:key="id" url="/pages/query/query?id={{item.id}}" class="entry" hover-class="pressed">
+      <view class="label">{{item.name}}</view>
+      <view class="summary">{{item.summary}}</view>
+      <image class="arrow" src="/pages/home/chevron.svg" />
+    </navigator>
+  </view>
+  <button wx:if="{{signedIn || saved}}" class="account" bindtap="forget">{{signedIn ? (saved ? '退出所有登录并清除本机账号' : '退出所有登录') : '清除本机账号'}}</button>
+  <navigator class="demo" url="/pages/index/index" hover-class="pressed">本地模拟演示</navigator>
+</view>

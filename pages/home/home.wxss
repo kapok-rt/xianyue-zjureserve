@@ -1,0 +1,11 @@
+.screen { padding: 34rpx 28rpx; }
+.heading { font-size: 42rpx; font-weight: 600; margin: 0 0 28rpx 4rpx; }
+.entries { background: #fff; border-radius: 12rpx; overflow: hidden; }
+.entry { display: flex; align-items: center; padding: 32rpx 22rpx 32rpx 26rpx; gap: 14rpx; }
+.entry + .entry { border-top: 1rpx solid #e9edf1; }
+.label { flex: 1; font-weight: 500; font-size: 31rpx; }
+.summary { font-size: 26rpx; color: #566477; }
+.arrow { width: 32rpx; height: 32rpx; flex: none; }
+.demo { margin-top: 22rpx; padding: 16rpx; text-align: center; font-size: 26rpx; color: #53657a; }
+.pressed { background-color: #e9f2fe; }
+.account { margin-top: 24rpx; font-size: 28rpx; color: #275891; background: #fff; border-radius: 10rpx; }

@@ -1,0 +1,11 @@
+.title { margin: 22rpx 0; }
+.hint, .remember, .error { line-height: 1.6; font-size: 28rpx; color: #526275; margin: 24rpx 0; }
+.fields { background: #fff; padding: 0 24rpx; border-radius: 10rpx; }
+.fields label, .remember { display: flex; align-items: center; gap: 24rpx; }
+.fields label { padding: 28rpx 0; }
+.fields label + label { border-top: 1rpx solid #e9edf1; }
+input { flex: 1; min-width: 0; }
+.error { color: #b3261e; }
+.btn-block { margin: 30rpx auto; border-radius: 10rpx; }
+.secondary { font-size: 28rpx; background: transparent; color: #275891; }
+button::after { border: 0; }

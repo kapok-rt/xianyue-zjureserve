@@ -1,0 +1,60 @@
+<web-view wx:if="{{webPage}}" src="{{webPage}}" binderror="webPageFailed" />
+<view wx:elif="{{officialAccount}}" class="query">
+  <view class="message">
+    <view class="name">未能打开毕至居预约页</view>
+    <view class="explain">请在「{{officialAccount}}」公众号进入 iHome → 毕至居预约。</view>
+    <button class="action" bindtap="copyAccount">复制公众号名称</button>
+    <button class="link" bindtap="copyLink">复制预约页链接</button>
+  </view>
+</view>
+<view wx:else class="query">
+  <view wx:if="{{loading}}" class="message">正在查询…</view>
+  <view wx:elif="{{error}}" class="message">
+    <view class="name">{{loginAvailable ? loginTitle : code === 'AUTH' ? '需在原平台登录' : '暂时无法查询'}}</view>
+    <view class="explain">{{error}}</view>
+    <button wx:if="{{loginAvailable}}" class="action" bindtap="signIn">学号登录</button>
+    <button wx:if="{{code === 'NETWORK' || code === 'HTTP' || code === 'QUERY' || code === 'EXPIRED'}}" class="action" bindtap="retry">重新查询</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{note}}" class="note">{{note}}</view>
+    <block wx:if="{{timeRange}}">
+      <view class="headline">{{section}}</view>
+      <picker mode="date" start="{{timeRange.start}}" end="{{timeRange.end}}" value="{{timeRange.day}}" bindchange="changeTime" data-field="day" class="select">
+        <view class="select-content">日期 · {{timeRange.day}}<image class="arrow down" src="/pages/home/chevron.svg" /></view>
+      </picker>
+      <view class="controls time-controls">
+        <picker wx:for="{{['from','to']}}" wx:key="*this" mode="time" class="select" value="{{timeRange[item]}}" bindchange="changeTime" data-field="{{item}}">
+          <view class="select-content">{{index ? '结束' : '开始'}} · {{timeRange[item]}}<image class="arrow down" src="/pages/home/chevron.svg" /></view>
+        </picker>
+      </view>
+      <button class="action" bindtap="open">查可借教室</button>
+    </block>
+    <view wx:elif="{{actions.length}}" class="controls">
+      <button class="action" wx:for="{{actions}}" wx:key="*this" bindtap="open" data-action="1" data-index="{{index}}">{{item}}</button>
+    </view>
+    <view wx:if="{{filters.length}}" class="controls">
+      <picker class="select" wx:for="{{filters}}" wx:key="key" data-index="{{index}}" range="{{item.options}}" range-key="label" value="{{item.index}}" bindchange="changeFilter">
+        <view class="select-content"><text>{{item.label}} · {{item.options[item.index].label}}</text><image class="arrow down" src="/pages/home/chevron.svg" /></view>
+      </picker>
+    </view>
+    <input wx:if="{{searchable}}" class="search" value="{{keyword}}" bindinput="search" confirm-type="search" placeholder="{{paged ? '筛选本页教室' : '输入关键词筛选'}}" />
+    <view wx:if="{{!timeRange}}" class="headline">
+      <text>{{section || '查询结果'}}</text><text>{{count}} 条</text>
+    </view>
+    <view class="list">
+      <view class="item" wx:for="{{rows}}" wx:key="index" data-index="{{index}}" bindtap="open" hover-class="{{item.more ? 'pressed' : 'none'}}">
+        <view class="content">
+          <view class="line">
+            <text class="name">{{item.title}}</text>
+            <text wx:if="{{item.status}}" class="status">{{item.status}}</text>
+          </view>
+          <view wx:if="{{item.meta}}" class="explain">{{item.meta}}</view>
+          <view wx:if="{{item.detail}}" class="detail">{{item.detail}}</view>
+        </view>
+        <image wx:if="{{item.more}}" class="arrow" src="/pages/home/chevron.svg" />
+      </view>
+    </view>
+    <view class="message" wx:if="{{!count && !timeRange}}">{{keyword || filters.length ? '没有匹配的结果，请调整筛选条件。' : empty}}</view>
+  </block>
+  <button class="link" wx:if="{{!loading && code !== 'INVALID'}}" bindtap="copyLink">复制校方入口链接</button>
+</view>

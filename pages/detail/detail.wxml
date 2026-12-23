@@ -1,3 +1,4 @@
+<view class="demo-notice">本地演示 · 不产生真实预约</view>
 <!--pages/detail/detail.wxml-->
 <view class="page" wx:if="{{slot}}">
   <view class="card">

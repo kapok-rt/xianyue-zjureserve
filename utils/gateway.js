@@ -10,13 +10,15 @@ const HOLD_TTL = 120000
 
 const USER = { id: 'u_demo', name: '张某', dorm: '蓝田 3 号楼' }
 
+const demo = {}
+
 function read(key, fallback) {
-  const v = wx.getStorageSync(key)
+  const v = demo[key]
   return v && typeof v === 'object' ? v : fallback
 }
 
 function write(key, val) {
-  wx.setStorageSync(key, val)
+  demo[key] = val
 }
 
 function loadOrders() {

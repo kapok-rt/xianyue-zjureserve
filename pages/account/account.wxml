@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="title">{{target}}</view>
+  <view wx:if="{{checking}}" class="hint">正在检查登录环境…</view>
+  <view wx:elif="{{blocked}}" class="hint">
+    <view>{{blocked}}</view>
+    <button class="btn-block" bindtap="prepare">重新检查</button>
+  </view>
+  <form wx:else bindsubmit="submit">
+    <view class="hint">使用浙大统一身份认证。学号和密码仅发往 zjuam.zju.edu.cn。</view>
+    <block wx:if="{{!saved}}">
+      <view class="fields" wx:if="{{!busy}}">
+        <label>学号<input name="student" type="text" placeholder="请输入学号" /></label>
+        <label>密码<input name="password" password maxlength="-1" placeholder="请输入密码" /></label>
+      </view>
+      <label wx:if="{{canRemember}}" class="remember">
+        <switch name="remember" checked="{{true}}" color="#1565c0" disabled="{{busy}}" />本机加密保存学号和密码，查询时自动登录
+      </label>
+    </block>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button class="btn-block btn-primary" form-type="submit" disabled="{{busy}}" loading="{{busy}}">{{busy ? '正在验证…' : saved ? '重新登录并查询' : '登录并查询'}}</button>
+    <button wx:if="{{saved}}" class="secondary" bindtap="forget" disabled="{{busy}}">清除本机账号，重新输入</button>
+  </form>
+</view>

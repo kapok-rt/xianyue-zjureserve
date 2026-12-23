@@ -1,10 +1,12 @@
 {
   "pages": [
+    "pages/home/home",
+    "pages/query/query",
+    "pages/account/account",
     "pages/index/index",
     "pages/result/result",
     "pages/detail/detail",
-    "pages/order/order",
-    "pages/logs/logs"
+    "pages/order/order"
   ],
   "window": {
     "navigationBarTextStyle": "black",
