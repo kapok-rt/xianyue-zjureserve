@@ -189,8 +189,9 @@ Page({
         return
       }
     }
+    const panorama = this.service.id === 'classroom' && params.view === 'panorama'
     wx.navigateTo({
-      url: '/pages/query/query?id=' + this.service.id + '&child=1',
+      url: panorama ? '/pages/panorama/panorama' : '/pages/query/query?id=' + this.service.id + '&child=1',
       success: ({ eventChannel }) => eventChannel.emit('select', params),
       fail: () => wx.showToast({ title: '请先返回上一级再选择', icon: 'none' })
     })

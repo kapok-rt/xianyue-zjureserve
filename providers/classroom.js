@@ -16,9 +16,26 @@ async function read(path, data = {}, method = 'GET') {
 const borrow = { label: '教室借用须知', params: { view: 'rules' } }
 const terms = { label: '查可借教室', params: { view: 'terms' } }
 
-async function roomDetail(id) {
+async function getRoom(id) {
   const room = await read('jcsj/jsxqxx/cxJsxqxxByJsxqxxId', { jsxqxxId: id })
   if (!room.cdmc || room.jsxqxx_id !== id) throw new Error('教室信息已更新，请返回重新查询。')
+  return room
+}
+
+// 与校方详情页一致：取全景附件，不使用无签名的 jsqjtfjlj 或普通照片。
+function panoramaUrl(room) {
+  const url = room.jsqjt_fjxx_list?.[0]?.fjlj
+  return /^https:\/\/jxzygl\.zju\.edu\.cn\/service-oss-default\/[\w.-]+\.(?:jpe?g|png)\?[^#\s]+$/i.test(url) ? url : null
+}
+
+async function panorama(id) {
+  // 每次打开时取新地址，不将签名放进路由或页面数据。
+  const room = await getRoom(id)
+  return panoramaUrl(room)
+}
+
+async function roomDetail(id) {
+  const room = await getRoom(id)
   const location = [room.xqmc, room.jxlmc, room.lch && room.lch + ' 层'].filter(Boolean).join(' · ')
   const fields = [
     ['教室类型', room.jslxmc && room.jslxmc.replace(/;/g, '、')],
@@ -31,7 +48,9 @@ async function roomDetail(id) {
     rows: fields.filter(([, value]) => value != null && value !== '').map(([title, value]) => ({
       title, detail: String(value)
     })),
-    actions: [borrow]
+    actions: panoramaUrl(room) ? [
+      { label: '查看 360° 全景', params: { view: 'panorama', roomId: id, name: room.cdmc } }, borrow
+    ] : [borrow]
   }
 }
 
@@ -83,4 +102,4 @@ async function query(params = {}) {
   }
 }
 
-module.exports = { query }
+module.exports = { query, panorama }

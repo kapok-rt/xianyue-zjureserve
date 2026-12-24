@@ -1,0 +1,14 @@
+<view class="viewer">
+  <view class="stage">
+    <canvas id="sphere" type="webgl" class="sphere" disable-scroll
+      bindtouchstart="touch" catchtouchmove="move" bindtouchend="touch" bindtouchcancel="touch" />
+    <view wx:if="{{!ready}}" class="notice">
+      <text>{{error || '正在加载全景…'}}</text>
+      <button wx:if="{{error}}" bindtap="load">重新加载</button>
+    </view>
+  </view>
+  <view class="toolbar">
+    <button bindtap="reset" disabled="{{!ready}}">视角复位</button>
+    <button bindtap="toggleMotion" disabled="{{!ready}}" class="{{motion ? 'active' : ''}}">{{motion ? '关闭体感' : '开启体感'}}</button>
+  </view>
+</view>

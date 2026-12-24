@@ -2,6 +2,7 @@
   "pages": [
     "pages/home/home",
     "pages/query/query",
+    "pages/panorama/panorama",
     "pages/account/account",
     "pages/index/index",
     "pages/result/result",

@@ -1,0 +1,12 @@
+page, .viewer { height: 100%; background: #111820; color: #f5f7fb; }
+.viewer, .notice { display: flex; flex-direction: column; }
+.stage { flex: 1; position: relative; min-height: 0; }
+.sphere, .notice { position: absolute; inset: 0; width: 100%; height: 100%; }
+.notice { background: #111820; justify-content: center; align-items: center; gap: 32rpx; }
+.notice text { padding: 0 36rpx; line-height: 1.6; text-align: center; }
+.toolbar { display: flex; gap: 22rpx; padding: 22rpx 26rpx calc(22rpx + env(safe-area-inset-bottom)); }
+.viewer button { margin: 0; width: auto; padding: 20rpx 26rpx; font-weight: 500; font-size: 28rpx; line-height: 1.5; background: #253141; color: #f5f7fb; border-radius: 10rpx; }
+.toolbar button { flex: 1; }
+.viewer button::after { border: none; }
+.viewer .toolbar button[disabled] { background: #202b38; color: #9eaaba; }
+.viewer .active { color: #134f96; background: #e1edfd; }

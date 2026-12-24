@@ -78,6 +78,7 @@ async function terms(params, client) {
     empty: '该时段暂无符合条件的教室',
     actions,
     rows: data.list.map(room => ({
+      params: room.jsxqxx_id ? { view: 'room', roomId: room.jsxqxx_id } : null,
       title: room.cdmc, meta: [room.jxlmc, room.jslxmc].filter(Boolean).join(' · '),
       status: room.zws ? room.zws + ' 座' : ''
     }))

@@ -134,7 +134,9 @@ async function read(service, choice, refresh, slot) {
   const rows = result.rows.map(({ title, meta, detail, status, params, tags }) => {
     const row = { title, meta, detail, status }
     if (service === 'sports' && tags) row.tags = { campus: tags.campus, sport: tags.sport }
-    if (params) row.params = remember(params)
+    // 教室详情使用公开目录的 ID，在小程序内读取，与自习教室入口相同。
+    if (service === 'classroom' && params?.view === 'room') row.params = { view: 'room', roomId: params.roomId }
+    else if (params) row.params = remember(params)
     return row
   })
   const actions = (result.actions || []).map(({ label, params }) => ({ label, params: remember(params) }))
